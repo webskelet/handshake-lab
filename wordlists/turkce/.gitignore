@@ -1,0 +1,6 @@
+﻿cache/
+turkce-wordlist.txt
+turkce-wordlist.txt.gz
+__pycache__/
+*.tmp
+

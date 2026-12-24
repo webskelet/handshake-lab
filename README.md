@@ -138,6 +138,26 @@ python3 app.py crack ~/yakalamalar/ev.cap \
 
 Kendi kelime listeni CLI'da `--wordlist /yol/dosya` ile doğrudan verebilirsin; uygulama onu veri klasörüne kopyalar (veya zaten ekliyse mevcut kaydı kullanır).
 
+## Türkçe wordlist sürümü
+
+Türkçe odaklı açık kaynak kelime listelerinden derlenmiş, tekilleştirilmiş ek wordlist ayrı bir sürüm olarak yayımlanır:
+
+- **Sürüm:** [Türkçe Wordlist v1.0.0](https://github.com/webskelet/handshake-lab/releases/tag/turkce-wordlist-v1.0.0)
+- **Düz metin:** [turkce-wordlist.txt](https://github.com/webskelet/handshake-lab/releases/download/turkce-wordlist-v1.0.0/turkce-wordlist.txt) — 5.993.497 satır, 59,5 MiB; 3.391.365 satır doğrudan WPA uyumlu ASCII (8–63 bayt)
+- **Sıkıştırılmış:** [turkce-wordlist.txt.gz](https://github.com/webskelet/handshake-lab/releases/download/turkce-wordlist-v1.0.0/turkce-wordlist.txt.gz) — 19,5 MiB
+- **Kaynaklar, atıflar ve lisans notları:** [`wordlists/turkce/README.md`](wordlists/turkce/README.md)
+- **Yeniden üretme betiği:** [`wordlists/turkce/build_wordlist.py`](wordlists/turkce/build_wordlist.py)
+- **Makine okunur kaynak künyesi:** [`wordlists/turkce/sources.json`](wordlists/turkce/sources.json)
+
+Wordlist; `utkusen/turkce-wordlist`, `kaganoglu/turkce-pass-wordlist`, `UtkuBasarann/turkish-wordlist-100k`, `mkozturk/turkishnames`, `Blackh4n/Turkish_firstname-and-lastname_wordlist`, `denizsnet/turkce-parola-kelime-listesi` ve `csariyildiz/turkish-wordlist` kaynaklarından yararlanılarak hazırlanmıştır. Kaynak yazarlarının GitHub hesapları ve lisans durumları ilgili belgede etiketlenmiştir. Kaynak lisansları farklıdır; veri dosyası bu projenin MIT lisansı kapsamında değildir.
+
+Kurulumu iki adımda yapabilirsin:
+
+```bash
+curl -L -O https://github.com/webskelet/handshake-lab/releases/download/turkce-wordlist-v1.0.0/turkce-wordlist.txt
+# Uygulamada: Listeler → Kelime listesi yükle → turkce-wordlist.txt
+```
+
 ## Veriler, sınırlar ve güvenlik
 
 Varsayılan veri klasörü: `~/.local/share/handshake-lab` (`XDG_DATA_HOME` desteklenir; `HANDSHAKE_LAB_DATA` ile de değiştirilebilir).
