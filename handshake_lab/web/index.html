@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b100e">
+  <title>Handshake Lab — Çevrimdışı WPA testi</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3m-3 0h3v3m-6 3 2 2"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14M8 7h8m-8 4h8m-8 4h5"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m0 0 4.5-4.5M12 16l-4.5-4.5M4 19h16"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7m3 0-.8 12.2a1.8 1.8 0 0 1-1.8 1.7H8.6a1.8 1.8 0 0 1-1.8-1.7L6 7m4 4v5m4-5v5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l12-7.2a.8.8 0 0 0 0-1.4l-12-7.2A.8.8 0 0 0 7 4.8Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8.2A7 7 0 0 1 18.5 7L20 12M4 12l1.5 5a7 7 0 0 0 12.4-1.2"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 10V5h5"/><path d="M5.3 8A8 8 0 1 1 4 15"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10m-4 4v2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4m0 0 6-6m-6 6 6 6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.7c.5-.1.9-.2 1.4-.2 6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.9 3.7M6.1 6.9A16.5 16.5 0 0 0 2.5 12s3.5 6.5 9.5 6.5c1.5 0 2.9-.4 4.1-.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 9.5v5m0 2.5v.2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h4M8 13h8m-8 4h5"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.5c5.2-5 12.8-5 18 0M6.5 13.5c3.2-3.1 7.8-3.1 11 0M10 17.5c1.2-1.2 2.8-1.2 4 0"/><circle cx="12" cy="20" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6m7.6-7.6a5.4 5.4 0 0 1 0 7.6M5.3 5.3a9.5 9.5 0 0 0 0 13.4m13.4-13.4a9.5 9.5 0 0 1 0 13.4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.5v.2"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9 4 7.5 20M16.5 4 15 20M4 9h16M3 15h16"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2.5h8a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14M8 7.5h7M8 11.5h5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Kenar çubuğu">
+      <button class="brand" type="button" data-goto="desk" aria-label="Handshake Lab çalışma masası">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12"/><path d="M9 18c6-6 16-6 22 0M13 23c4-4 10-4 14 0"/><circle cx="20" cy="29" r="2.6"/></svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Handshake Lab</strong>
+          <span>çevrimdışı WPA testi</span>
+        </span>
+      </button>
+
+      <nav class="nav" aria-label="Bölümler">
+        <p class="nav-label">Çalışma alanı</p>
+        <button class="nav-link is-active" type="button" data-view="desk" aria-current="page">
+          <span class="nav-icon"><svg class="icon"><use href="#i-dashboard"/></svg></span>
+          <span class="nav-text">Çalışma masası</span>
+          <span class="nav-count" id="nav-active-count" hidden></span>
+        </button>
+        <button class="nav-link" type="button" data-view="vault">
+          <span class="nav-icon"><svg class="icon"><use href="#i-key"/></svg></span>
+          <span class="nav-text">Bulunanlar</span>
+          <span class="nav-count nav-count-accent" id="nav-found-count" hidden>0</span>
+        </button>
+        <button class="nav-link" type="button" data-view="lists">
+          <span class="nav-icon"><svg class="icon"><use href="#i-library"/></svg></span>
+          <span class="nav-text">Listeler</span>
+        </button>
+        <button class="nav-link" type="button" data-view="system">
+          <span class="nav-icon"><svg class="icon"><use href="#i-terminal"/></svg></span>
+          <span class="nav-text">Sistem</span>
+          <span class="nav-dot" id="nav-system-dot" aria-hidden="true"></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="side-ready" id="side-ready">
+        <div class="side-ready-head">
+          <span class="pulse-dot"></span>
+          <span id="side-ready-title">Sistem kontrol ediliyor</span>
+        </div>
+        <div class="tool-pips" id="side-tool-pips" aria-label="Araç durumu"></div>
+        <button class="side-link" type="button" data-view="system">Araçları görüntüle <svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
+
+      <div class="side-local">
+        <span class="local-chip"><svg class="icon"><use href="#i-lock"/></svg> Yerel oturum</span>
+        <p>Yakalamalar ve sonuçlar bu bilgisayarda kalır. Ağ kartına dokunulmaz.</p>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="mobile-bar">
+        <button class="brand brand-mobile" type="button" data-goto="desk" aria-label="Handshake Lab">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12"/><path d="M9 18c6-6 16-6 22 0M13 23c4-4 10-4 14 0"/><circle cx="20" cy="29" r="2.6"/></svg>
+          </span>
+          <span class="brand-copy"><strong>Handshake Lab</strong><span>çevrimdışı WPA testi</span></span>
+        </button>
+        <button class="icon-btn mobile-system-btn" type="button" data-view="system" aria-label="Sistem durumu">
+          <svg class="icon"><use href="#i-terminal"/></svg><span class="mobile-system-dot" id="mobile-system-dot"></span>
+        </button>
+      </header>
+      <nav class="mobile-nav" aria-label="Mobil bölümler">
+        <button class="mobile-nav-link is-active" type="button" data-view="desk">Çalışma masası</button>
+        <button class="mobile-nav-link" type="button" data-view="vault">Bulunanlar</button>
+        <button class="mobile-nav-link" type="button" data-view="lists">Listeler</button>
+        <button class="mobile-nav-link" type="button" data-view="system">Sistem</button>
+      </nav>
+
+      <div class="offline-banner" id="offline-banner" role="alert" hidden>
+        <svg class="icon"><use href="#i-alert"/></svg>
+        <span>Yerel sunucuya ulaşılamıyor. Uygulamanın açık olduğundan emin ol.</span>
+        <button class="text-link" type="button" id="offline-retry">Tekrar dene</button>
+      </div>
+
+      <main class="main" id="main" tabindex="-1">
+        <!-- ===================================================== ÇALIŞMA MASASI -->
+        <section class="view is-active" id="view-desk" data-view-panel="desk" aria-labelledby="desk-title">
+          <header class="page-header reveal">
+            <div>
+              <p class="eyebrow">ÇEVRİMDIŞI TEST</p>
+              <h1 id="desk-title">Çalışma masası</h1>
+              <p class="page-desc">Yakalamanı seç, hedef ağı işaretle ve kelime listesiyle kendi ağını test et.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-primary btn-upload" type="button" id="btn-upload-capture">
+                <svg class="icon"><use href="#i-upload"/></svg>
+                <span>Yakalama yükle</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="stats-grid reveal reveal-delay-1">
+            <article class="stat-card">
+              <div class="stat-icon stat-icon-lime"><svg class="icon"><use href="#i-file"/></svg></div>
+              <div class="stat-body"><span class="stat-label">Yakalama</span><strong class="stat-value" id="stat-captures">0</strong><span class="stat-note" id="stat-captures-note">Henüz dosya yok</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon stat-icon-cyan"><svg class="icon"><use href="#i-radio"/></svg></div>
+              <div class="stat-body"><span class="stat-label">Kırılabilir ağ</span><strong class="stat-value" id="stat-targets">0</strong><span class="stat-note" id="stat-targets-note">El sıkışma bekleniyor</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon stat-icon-amber"><svg class="icon"><use href="#i-key"/></svg></div>
+              <div class="stat-body"><span class="stat-label">Bulunan parola</span><strong class="stat-value" id="stat-found">0</strong><span class="stat-note" id="stat-found-note">Sonuçlar yerelde saklanır</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon stat-icon-violet"><svg class="icon"><use href="#i-terminal"/></svg></div>
+              <div class="stat-body"><span class="stat-label">Etkin iş</span><strong class="stat-value stat-value-small" id="stat-active">Boşta</strong><span class="stat-note" id="stat-active-note">Yeni bir test başlatılabilir</span></div>
+            </article>
+          </div>
+
+          <div class="desk-grid reveal reveal-delay-2">
+            <section class="panel captures-panel" id="captures-panel" aria-labelledby="captures-title">
+              <header class="panel-head">
+                <div>
+                  <p class="step-label"><span>01</span> YAKALAMALAR</p>
+                  <h2 id="captures-title">El sıkışmaların</h2>
+                </div>
+                <button class="icon-btn" type="button" id="btn-capture-secondary" aria-label="Yakalama yükle" title="Yakalama yükle">
+                  <svg class="icon"><use href="#i-plus"/></svg>
+                </button>
+              </header>
+              <p class="panel-desc">Kali'de aldığın CAP, PCAP, PCAPNG ya da hazır 22000 dosyasını ekle. Önce ağları analiz ederiz.</p>
+              <div class="capture-list" id="capture-list" aria-live="polite"></div>
+              <div class="empty-state empty-state-capture" id="capture-empty" hidden>
+                <div class="empty-illustration"><span class="radar-ring ring-1"></span><span class="radar-ring ring-2"></span><span class="radar-ring ring-3"></span><svg class="icon"><use href="#i-wifi"/></svg></div>
+                <h3>İlk yakalamanı ekle</h3>
+                <p>Kali'de aldığın handshake dosyasını seç. Dosyalar yalnızca bu bilgisayara kopyalanır.</p>
+                <button class="btn btn-secondary" type="button" id="btn-empty-upload"><svg class="icon"><use href="#i-upload"/></svg> Dosya seç</button>
+              </div>
+              <div class="drop-hint" id="drop-hint" role="button" tabindex="0" aria-label="Yakalama dosyası seç">
+                <svg class="icon"><use href="#i-upload"/></svg>
+                <span>CAP, PCAP, PCAPNG veya HC22000 dosyasını buraya bırak</span>
+                <span class="drop-hint-strong">Gözat</span>
+              </div>
+              <input type="file" id="capture-input" accept=".cap,.pcap,.pcapng,.hc22000,.22000" hidden>
+            </section>
+
+            <section class="panel attack-panel" id="attack-panel" aria-labelledby="attack-title">
+              <header class="panel-head">
+                <div>
+                  <p class="step-label"><span>02</span> TEST KURULUMU</p>
+                  <h2 id="attack-title">Hedefi dene</h2>
+                </div>
+                <span class="soft-pill soft-pill-quiet"><svg class="icon"><use href="#i-shield"/></svg> Çevrimdışı</span>
+              </header>
+              <div class="empty-state empty-state-attack" id="attack-empty">
+                <div class="empty-illustration empty-illustration-small"><svg class="icon"><use href="#i-target"/></svg></div>
+                <h3 id="attack-empty-title">Önce bir hedef seç</h3>
+                <p id="attack-empty-text">Soldaki yakalamalardan birini seçtiğinde kırılabilir ağlar burada listelenir.</p>
+              </div>
+              <form id="attack-form" novalidate hidden>
+                <div class="target-card" id="target-card"></div>
+
+                <fieldset class="form-block">
+                  <legend>Motor</legend>
+                  <div class="segmented" id="method-segment" role="group" aria-label="Kırma motoru">
+                    <button class="seg-btn" type="button" data-method="auto" aria-pressed="true">Otomatik</button>
+                    <button class="seg-btn" type="button" data-method="aircrack" aria-pressed="false">Aircrack-ng</button>
+                    <button class="seg-btn" type="button" data-method="hashcat" aria-pressed="false">Hashcat</button>
+                  </div>
+                  <p class="field-hint" id="method-hint"></p>
+                </fieldset>
+
+                <fieldset class="form-block">
+                  <legend>Deneme yöntemi</legend>
+                  <div class="segmented segmented-2" id="mode-segment" role="group" aria-label="Deneme yöntemi">
+                    <button class="seg-btn" type="button" data-mode="wordlist" aria-pressed="true"><svg class="icon"><use href="#i-library"/></svg> Kelime listesi</button>
+                    <button class="seg-btn" type="button" data-mode="mask" aria-pressed="false"><svg class="icon"><use href="#i-hash"/></svg> Maske</button>
+                  </div>
+                </fieldset>
+
+                <div class="field" id="wordlist-field">
+                  <div class="field-label-row">
+                    <label for="wordlist-select">Kelime listesi</label>
+                    <button class="text-link" type="button" data-view="lists">Listeleri yönet</button>
+                  </div>
+                  <div class="select-wrap">
+                    <select id="wordlist-select" aria-describedby="wordlist-hint"></select>
+                    <svg class="icon select-chevron"><use href="#i-chevron"/></svg>
+                  </div>
+                  <p class="field-hint" id="wordlist-hint"></p>
+                </div>
+
+                <div class="field" id="rule-field" hidden>
+                  <label for="rule-select">Hashcat kuralı <span class="optional">isteğe bağlı</span></label>
+                  <div class="select-wrap">
+                    <select id="rule-select" aria-describedby="rule-hint"></select>
+                    <svg class="icon select-chevron"><use href="#i-chevron"/></svg>
+                  </div>
+                  <p class="field-hint" id="rule-hint">Kural, kelimeleri varyasyonlara dönüştürür ve aramayı büyütür.</p>
+                </div>
+
+                <div class="field" id="mask-field" hidden>
+                  <label for="mask-input">Hashcat maskesi</label>
+                  <input class="text-input mono-input" id="mask-input" type="text" maxlength="64" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="?d?d?d?d?d?d?d?d" aria-describedby="mask-hint">
+                  <div class="preset-row" aria-label="Hazır maskeler">
+                    <button class="chip" type="button" data-mask="?d?d?d?d?d?d?d?d">8 hane rakam</button>
+                    <button class="chip" type="button" data-mask="?l?l?l?l?l?l">6 küçük harf</button>
+                    <button class="chip" type="button" data-mask="?u?l?l?l?l?l?l?d?d">Büyük harf + 6 harf + 2 rakam</button>
+                  </div>
+                  <p class="field-hint" id="mask-hint"><code>?d</code> rakam, <code>?l</code> küçük harf, <code>?u</code> büyük harf, <code>?s</code> sembol, <code>?a</code> tüm ASCII.</p>
+                </div>
+
+                <div class="job-summary" id="job-summary"></div>
+
+                <button class="btn btn-primary btn-block btn-start" type="submit" id="btn-start">
+                  <svg class="icon"><use href="#i-play"/></svg><span>Testi başlat</span>
+                </button>
+                <p class="privacy-note"><svg class="icon"><use href="#i-shield"/></svg> Ağ kartına dokunulmaz; yalnızca seçtiğin dosya üzerinde çalışır.</p>
+              </form>
+            </section>
+          </div>
+
+          <section class="panel jobs-panel reveal reveal-delay-3" id="jobs-panel" aria-labelledby="jobs-title">
+            <header class="panel-head">
+              <div>
+                <p class="step-label"><span>03</span> İŞLER</p>
+                <h2 id="jobs-title">İşler ve canlı günlük</h2>
+              </div>
+              <span class="soft-pill soft-pill-quiet" id="jobs-count-pill">0 iş</span>
+            </header>
+            <div class="jobs-layout">
+              <div class="jobs-list" id="jobs-list"></div>
+              <div class="job-detail" id="job-detail"></div>
+            </div>
+          </section>
+        </section>
+
+        <!-- ========================================================= BULUNANLAR -->
+        <section class="view" id="view-vault" data-view-panel="vault" aria-labelledby="vault-title" hidden>
+          <header class="page-header reveal">
+            <div>
+              <p class="eyebrow">YEREL SONUÇ KASASI</p>
+              <h1 id="vault-title">Bulunanlar</h1>
+              <p class="page-desc">Doğrulanmış parolaları burada topla. İstersen gizle, kopyala ya da JSON olarak dışa aktar.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" id="btn-export-results"><svg class="icon"><use href="#i-download"/></svg> JSON indir</button>
+            </div>
+          </header>
+          <div class="vault-grid" id="vault-list"></div>
+          <div class="empty-state empty-state-page panel" id="vault-empty" hidden>
+            <div class="empty-illustration"><span class="radar-ring ring-1"></span><span class="radar-ring ring-2"></span><svg class="icon"><use href="#i-key"/></svg></div>
+            <h3>Henüz bir parola yok</h3>
+            <p>İşler tamamlandığında ve doğrulanmış bir parola bulunduğunda burada görünecek.</p>
+            <button class="btn btn-primary" type="button" data-goto="desk"><svg class="icon"><use href="#i-arrow-left"/></svg> Çalışma masasına dön</button>
+          </div>
+          <p class="vault-footnote"><svg class="icon"><use href="#i-info"/></svg> Bulunan parolalar yerel veri klasöründeki durum dosyasında saklanır. Paylaşmadan önce bu ekranı kapatmayı düşün.</p>
+        </section>
+
+        <!-- ============================================================ LİSTELER -->
+        <section class="view" id="view-lists" data-view-panel="lists" aria-labelledby="lists-title" hidden>
+          <header class="page-header reveal">
+            <div>
+              <p class="eyebrow">KELİME LİSTELERİ</p>
+              <h1 id="lists-title">Listeler</h1>
+              <p class="page-desc">Kali'nin hazır listelerini kullan ya da kendi kelime listelerini ve kurallarını ekle.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" id="btn-upload-rule"><svg class="icon"><use href="#i-upload"/></svg> Kural yükle</button>
+              <button class="btn btn-primary" type="button" id="btn-upload-wordlist"><svg class="icon"><use href="#i-upload"/></svg> Kelime listesi yükle</button>
+            </div>
+          </header>
+          <div class="lists-grid reveal reveal-delay-1">
+            <section class="panel library-panel" aria-labelledby="wordlists-title">
+              <header class="panel-head">
+                <div>
+                  <p class="step-label">KELİME LİSTELERİ</p>
+                  <h2 id="wordlists-title">Aday sözlüğün</h2>
+                </div>
+                <span class="soft-pill soft-pill-quiet" id="wordlists-count-pill">0</span>
+              </header>
+              <p class="panel-desc">.txt, .lst, .dict veya .gz yükleyebilirsin. Sistemdeki rockyou.txt.gz kullanılınca uygulama klasörüne açılır.</p>
+              <div class="library-list" id="wordlist-manager-list"></div>
+            </section>
+            <section class="panel library-panel" aria-labelledby="rules-title">
+              <header class="panel-head">
+                <div>
+                  <p class="step-label">HASHCAT KURALLARI</p>
+                  <h2 id="rules-title">Kural dosyaları</h2>
+                </div>
+                <span class="soft-pill soft-pill-quiet" id="rules-count-pill">0</span>
+              </header>
+              <p class="panel-desc">Kurallar yalnızca Hashcat + kelime listesi modunda kullanılır. Kali'deki hazır kurallar otomatik görünür.</p>
+              <div class="library-list" id="rule-manager-list"></div>
+            </section>
+          </div>
+          <div class="info-strip reveal reveal-delay-2">
+            <div class="info-strip-icon"><svg class="icon"><use href="#i-shield"/></svg></div>
+            <div><strong>İpucu:</strong> Kendi ağında bile uzun ve rastgele bir parola kullan. Bu araç yalnızca yetkili olduğun ağların yakalamalarını test etmek için tasarlandı.</div>
+          </div>
+          <input type="file" id="wordlist-input" accept=".txt,.lst,.dict,.gz" hidden>
+          <input type="file" id="rule-input" accept=".rule,.txt" hidden>
+        </section>
+
+        <!-- ============================================================== SİSTEM -->
+        <section class="view" id="view-system" data-view-panel="system" aria-labelledby="system-title" hidden>
+          <header class="page-header reveal">
+            <div>
+              <p class="eyebrow">KURULUM VE DURUM</p>
+              <h1 id="system-title">Sistem</h1>
+              <p class="page-desc">Handshake Lab, Kali'deki güvenilir araçları yerel olarak çalıştırır. Eksik varsa buradan görürsün.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary" type="button" id="btn-refresh-system"><svg class="icon"><use href="#i-refresh"/></svg> Yeniden tara</button>
+            </div>
+          </header>
+          <div class="system-banner panel reveal reveal-delay-1" id="system-banner"></div>
+          <div class="tool-grid reveal reveal-delay-2" id="tool-grid"></div>
+          <div class="system-two-col reveal reveal-delay-3">
+            <section class="panel system-panel">
+              <header class="panel-head"><div><p class="step-label">KALİ KURULUMU</p><h2>Gerekli paketler</h2></div></header>
+              <p class="panel-desc">Bir kopyalama hatası olmaması için komutları Kali terminaline sırayla yapıştır.</p>
+              <div class="command-list">
+                <div class="command-row"><span class="command-tag">1</span><code>sudo apt update</code><button class="copy-code-btn" type="button" data-copy-text="sudo apt update" aria-label="Komutu kopyala"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+                <div class="command-row"><span class="command-tag">2</span><code>sudo apt install -y aircrack-ng hashcat hcxtools</code><button class="copy-code-btn" type="button" data-copy-text="sudo apt install -y aircrack-ng hashcat hcxtools" aria-label="Komutu kopyala"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+                <div class="command-row"><span class="command-tag">3</span><code>sudo apt install -y wordlists</code><button class="copy-code-btn" type="button" data-copy-text="sudo apt install -y wordlists" aria-label="Komutu kopyala"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+              </div>
+              <p class="field-hint">3. komut isteğe bağlıdır; rockyou.txt.gz dahil sistem kelime listelerini kurar. Uygulama bu dosyayı gerektiğinde kendi veri klasörüne açar.</p>
+            </section>
+            <section class="panel system-panel">
+              <header class="panel-head"><div><p class="step-label">ÇALIŞMA BİÇİMİ</p><h2>Yerel ve çevrimdışı</h2></div></header>
+              <ul class="check-list">
+                <li><span><svg class="icon"><use href="#i-check"/></svg></span><div><strong>Yalnızca loopback</strong><p>Arayüz <code>127.0.0.1</code> üzerinden açılır; başka cihazlar erişemez.</p></div></li>
+                <li><span><svg class="icon"><use href="#i-check"/></svg></span><div><strong>Çevrimdışı deneme</strong><p>Handshake dosyasındaki doğrulayıcı yerel olarak denenir; ağa paket gönderilmez.</p></div></li>
+                <li><span><svg class="icon"><use href="#i-check"/></svg></span><div><strong>Kaynaklar sende kalır</strong><p>Yakalamalar, kelime listeleri ve sonuçlar bu bilgisayardaki veri klasöründe tutulur.</p></div></li>
+              </ul>
+              <div class="data-dir-box"><span>Veri klasörü</span><code id="system-data-dir">—</code><button class="copy-code-btn" type="button" id="btn-copy-data-dir" aria-label="Veri klasörü yolunu kopyala"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            </section>
+          </div>
+          <p class="version-line" id="version-line"></p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="upload-banner" id="upload-banner" role="status" aria-live="polite" hidden>
+    <div class="upload-spinner" aria-hidden="true"></div>
+    <div class="upload-banner-body">
+      <div class="upload-banner-text"><span id="upload-label">Yükleniyor…</span><span id="upload-percent">0%</span></div>
+      <div class="upload-bar"><span id="upload-bar-fill"></span></div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-icon"><svg class="icon"><use href="#i-trash"/></svg></div>
+      <h2 id="confirm-title">Emin misin?</h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="submit" value="cancel" autofocus>Vazgeç</button>
+        <button class="btn btn-danger" type="submit" value="ok" id="confirm-ok">Sil</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">Handshake Lab arayüzü için tarayıcıda JavaScript gerekli. Alternatif olarak terminalde <code>python3 app.py --help</code> kullanabilirsin.</div>
+  </noscript>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
